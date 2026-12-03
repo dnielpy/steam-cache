@@ -40,3 +40,6 @@ echo "==> Starting containers"
 compose up -d --wait
 
 compose ps
+
+# The engine runs from this repo on the host: it picks up the new code too
+systemctl --user try-restart game-center-engine.service 2>/dev/null || true
