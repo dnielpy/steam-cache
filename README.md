@@ -7,9 +7,10 @@ server a velocidad de red local.
 - **lancache** ([lancachenet/monolithic](https://lancache.net/docs/containers/monolithic/)): la caché, en los puertos
   80 y 443 del server. Guarda hasta 500 GB en `/mnt/localtube/lancache/cache` y borra lo más antiguo al pasar de ahí o
   cuando el disco tiene menos de 20 GB libres.
-- **prefill** ([Steam Lancache Prefill](https://tpill90.github.io/steam-lancache-prefill/)): cada noche a las 03:00
-  descarga a través de la caché los juegos elegidos, para que sus actualizaciones ya estén en el server cuando un PC
-  las pida.
+- **prefill** ([Steam Lancache Prefill](https://tpill90.github.io/steam-lancache-prefill/)): descarga a través de la
+  caché los juegos elegidos, para que ellos y sus actualizaciones ya estén en el server cuando un PC los pida. Solo
+  corre cuando se lanza a mano (el botón **Download now** del dashboard o `./scripts/prefill.sh`); no hay descargas
+  programadas.
 
 El dashboard del home server lo muestra en **Games > Steam**.
 
@@ -23,10 +24,11 @@ cp .env.production.example .env.production
 # La carpeta del disco externo, una vez (es de root):
 sudo mkdir -p /mnt/localtube/lancache && sudo chown "$USER" /mnt/localtube/lancache
 ./scripts/update.sh          # descarga las imágenes y arranca la caché
-./scripts/install-timer.sh   # prefill nocturno (systemd --user)
+./scripts/install-service.sh # el prefill como servicio systemd --user, para el botón del dashboard
 ```
 
-Para que el timer corra sin una sesión abierta, `loginctl show-user $USER -p Linger` tiene que decir `yes`
+`install-service.sh` instala `steam-prefill.service` sin timer: el servicio solo se ejecuta cuando se lanza. Para
+que el botón funcione sin una sesión abierta, `loginctl show-user $USER -p Linger` tiene que decir `yes`
 (si no: `sudo loginctl enable-linger $USER`).
 
 Las actualizaciones posteriores van por el CI/CD del dashboard, como los demás proyectos (`scripts/update.sh`).
@@ -66,8 +68,9 @@ Para ver los juegos elegidos y su tamaño:
 docker compose -f docker-compose.prod.yml --env-file .env.production run --rm -T prefill select-apps status --no-ansi
 ```
 
-Para lanzar el prefill ya, sin esperar a la noche: `./scripts/prefill.sh` (o el botón **Descargar ahora** del
-dashboard). Su salida queda en `/mnt/localtube/lancache/prefill-logs/` (se borran a los 30 días) y el resultado de
+Para descargar los juegos elegidos: el botón **Download now** de Games > Steam en el dashboard, o
+`./scripts/prefill.sh` en el server. Solo descarga lo que haya cambiado desde la última vez.
+Su salida queda en `/mnt/localtube/lancache/prefill-logs/` (se borran a los 30 días) y el resultado de
 la última ejecución en `/mnt/localtube/lancache/prefill-status.json`.
 
 ## Plan B: lancache-dns para toda la red

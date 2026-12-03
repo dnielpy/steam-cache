@@ -1,9 +1,0 @@
-[Unit]
-Description=Nightly Steam Lancache Prefill
-
-[Timer]
-OnCalendar=*-*-* 03:00:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target

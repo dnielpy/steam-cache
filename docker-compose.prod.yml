@@ -38,8 +38,8 @@ services:
       - "443:443"
     logging: *logging
 
-  # Steam Lancache Prefill: downloads the chosen games through the cache at night (scripts/prefill.sh, run by
-  # systemd/steam-prefill.timer), so they are already cached when a PC installs or updates them. Only runs with
+  # Steam Lancache Prefill: downloads the chosen games through the cache when it is started by hand (scripts/prefill.sh,
+  # from the dashboard's button or a terminal), so they are already cached when a PC installs or updates them. Only runs with
   # `run`: the profile keeps `up -d` from starting it.
   prefill:
     image: tpill90/steam-lancache-prefill:v3.7.2

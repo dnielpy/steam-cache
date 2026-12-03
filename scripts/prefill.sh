@@ -1,6 +1,6 @@
 #!/bin/sh
 # Downloads the chosen games through the cache (Steam Lancache Prefill), so the PCs install them from the cache.
-# Run by systemd/steam-prefill.timer every night; can also be run by hand: ./scripts/prefill.sh
+# Started by hand: from the dashboard's "Download now" button (systemd/steam-prefill.service) or with ./scripts/prefill.sh
 # Saves its output to $CACHE_ROOT/prefill-logs/YYYY-MM-DD_HHMM.log and writes $CACHE_ROOT/prefill-status.json, which the
 # dashboard reads: {"started_at", "finished_at", "exit_code", "log_file"} (finished_at and exit_code are null while it runs).
 set -eu
@@ -13,7 +13,7 @@ if [ -z "$CACHE_ROOT" ] || [ ! -d "$CACHE_ROOT/prefill-logs" ]; then
     exit 1
 fi
 
-# Only one at a time: the timer and the dashboard's button may overlap
+# Only one at a time: the dashboard's button and a run from the terminal may overlap
 exec 9>"$CACHE_ROOT/prefill.lock"
 if ! flock -n 9; then
     echo "A prefill is already running" >&2
