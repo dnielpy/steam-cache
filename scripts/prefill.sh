@@ -8,7 +8,7 @@
 #   {"mode": "scan"}                         no download: reads the library and what needs downloading
 #     (prefill --all --no-download --debug), so the dashboard can list every owned game with its size
 #
-# Saves its output to $CACHE_ROOT/prefill-logs/YYYY-MM-DD_HHMMSS_<mode>.log and writes $CACHE_ROOT/prefill-status.json,
+# Saves its output to $CACHE_ROOT/prefill-logs/YYYY-MM-DD_HHMMSS_<mode>.log (UTC) and writes $CACHE_ROOT/prefill-status.json,
 # which the dashboard reads: {"mode", "app_ids", "started_at", "finished_at", "exit_code", "cancelled", "log_file"}
 # (finished_at and exit_code are null while it runs). systemctl --user stop steam-prefill cancels it.
 set -eu
@@ -52,7 +52,8 @@ case "$MODE" in
     *) echo "Unknown mode $MODE" >&2; exit 2 ;;
 esac
 
-LOG="$CACHE_ROOT/prefill-logs/$(date +%Y-%m-%d_%H%M%S)_$MODE.log"
+# Named after when it started, in UTC like the times in it
+LOG="$CACHE_ROOT/prefill-logs/$(date -u +%Y-%m-%d_%H%M%S)_$MODE.log"
 STARTED=$(date -Iseconds)
 CANCELLED=false
 

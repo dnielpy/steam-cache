@@ -49,7 +49,8 @@ services:
     stdin_open: true
     tty: true
     environment:
-      TZ: ${TZ:-America/Havana}
+      # Its log's times have no zone: in UTC, as the log's file name, the dashboard reads them right
+      TZ: UTC
       # The prefill's temporary data (manifests, and the library scan's app metadata) in /Cache, kept between runs
       XDG_CACHE_HOME: /Cache
     volumes:
