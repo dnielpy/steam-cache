@@ -25,7 +25,7 @@ if [ -z "$CACHE_ROOT" ]; then
     echo "Set CACHE_ROOT in .env.production" >&2
     exit 1
 fi
-if ! mkdir -p "$CACHE_ROOT/cache" "$CACHE_ROOT/logs" "$CACHE_ROOT/prefill-config" "$CACHE_ROOT/prefill-logs"; then
+if ! mkdir -p "$CACHE_ROOT/cache" "$CACHE_ROOT/logs" "$CACHE_ROOT/prefill-config" "$CACHE_ROOT/prefill-logs" "$CACHE_ROOT/prefill-cache"; then
     echo "Could not create the folders in $CACHE_ROOT; run once: sudo mkdir -p $CACHE_ROOT && sudo chown $(id -un) $CACHE_ROOT" >&2
     exit 1
 fi

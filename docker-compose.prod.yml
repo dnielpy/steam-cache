@@ -50,11 +50,18 @@ services:
     tty: true
     environment:
       TZ: ${TZ:-America/Havana}
+      # The prefill's temporary data (manifests, and the library scan's app metadata) in /Cache, kept between runs
+      XDG_CACHE_HOME: /Cache
     volumes:
       # The Steam login and the chosen games (selectedAppsToPrefill.json)
       - type: bind
         source: ${CACHE_ROOT}/prefill-config
         target: /Config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${CACHE_ROOT}/prefill-cache
+        target: /Cache
         bind:
           create_host_path: false
     logging: *logging

@@ -68,10 +68,16 @@ Para ver los juegos elegidos y su tamaño:
 docker compose -f docker-compose.prod.yml --env-file .env.production run --rm -T prefill select-apps status --no-ansi
 ```
 
-Para descargar los juegos elegidos: el botón **Download now** de Games > Steam en el dashboard, o
-`./scripts/prefill.sh` en el server. Solo descarga lo que haya cambiado desde la última vez.
-Su salida queda en `/mnt/localtube/lancache/prefill-logs/` (se borran a los 30 días) y el resultado de
-la última ejecución en `/mnt/localtube/lancache/prefill-status.json`.
+Desde **Games > Steam** en el dashboard se ve toda la biblioteca, se marcan y desmarcan los juegos, se descargan
+todos los elegidos o uno solo, y se cancela la descarga en curso, con su progreso y velocidad en vivo. Desde una
+terminal del server, `./scripts/prefill.sh` descarga todos los elegidos. Solo descarga lo que haya cambiado desde la
+última vez. Su salida queda en `/mnt/localtube/lancache/prefill-logs/` (se borran a los 30 días) y el resultado de la
+última ejecución en `/mnt/localtube/lancache/prefill-status.json`.
+
+`scripts/prefill.sh` lee lo que tiene que hacer de `prefill-request.json` (lo escribe el dashboard): descargar todos
+los elegidos, solo algunos juegos (cambia la selección mientras corre y la deja como estaba al acabar o al cancelarse)
+o escanear la biblioteca (`prefill --all --no-download --debug`: lista los juegos y lo que falta por descargar, sin
+descargar nada).
 
 ## Plan B: lancache-dns para toda la red
 
