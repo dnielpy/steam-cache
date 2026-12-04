@@ -66,3 +66,31 @@ services:
         bind:
           create_host_path: false
     logging: *logging
+
+  # Game Center's web app (apps/web), behind Caddy
+  web:
+    build:
+      context: apps/web
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/Havana}
+    logging: *logging
+
+  # Game Center on :3030: the web app, and /api to the engine on the host (:3031)
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${GAME_CENTER_PORT:-3030}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    logging: *logging
+
+volumes:
+  caddy-data:

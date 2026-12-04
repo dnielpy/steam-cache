@@ -1,0 +1,12 @@
+# Game Center: the web app, with /api sent to the engine, which runs on the host (systemd --user game-center-engine)
+:80 {
+	encode zstd gzip
+
+	handle_path /api/* {
+		reverse_proxy host.docker.internal:3031
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

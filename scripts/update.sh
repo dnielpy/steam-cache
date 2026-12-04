@@ -34,7 +34,10 @@ echo "==> Pulling latest code"
 git pull --ff-only
 
 echo "==> Pulling images"
-compose --profile prefill pull
+compose --profile prefill pull lancache prefill caddy
+
+echo "==> Building Game Center's web app"
+compose build web
 
 echo "==> Starting containers"
 compose up -d --wait
